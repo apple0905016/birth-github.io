@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日卡片生成器</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            color: #ff6b81;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #ff6b81;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #ff4757;
+        }
+        .card {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed #ff6b81;
+            border-radius: 10px;
+            background-color: #fff9fb;
+        }
+        .card h2 {
+            color: #ff6b81;
+            margin-top: 0;
+        }
+        .card p {
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>生日卡片生成器</h1>
+        
+        <div class="form-group">
+            <label for="name">收件人姓名：</label>
+            <input type="text" id="name" placeholder="例如：小明">
+        </div>
+        
+        <div class="form-group">
+            <label for="age">年龄：</label>
+            <input type="number" id="age" placeholder="例如：25">
+        </div>
+        
+        <div class="form-group">
+            <label for="interest">兴趣爱好：</label>
+            <input type="text" id="interest" placeholder="例如：音乐、旅行、美食">
+        </div>
+        
+        <button onclick="generateCard()">生成生日卡片</button>
+        
+        <div id="birthdayCard" class="card">
+            <h2 id="cardTitle">生日快乐！</h2>
+            <p id="cardContent"></p>
+        </div>
+    </div>
+
+    <script>
+        function generateCard() {
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            const interest = document.getElementById('interest').value;
+            
+            if (!name || !age || !interest) {
+                alert('请填写所有字段！');
+                return;
+            }
+            
+            const cardContent = generateFunMessage(name, age, interest);
+            document.getElementById('cardContent').textContent = cardContent;
+            document.getElementById('birthdayCard').style.display = 'block';
+        }
+        
+        function generateFunMessage(name, age, interest) {
+            const interestMessages = {
+                '音乐': [
+                    `愿你的生活像最爱的旋律一样，永远充满动感和快乐！`,
+                    `祝你新的一岁，像一首完美的交响乐，每个音符都精彩纷呈！`,
+                    `愿你的生日充满音乐，快乐像节奏一样永不停歇！`
+                ],
+                '旅行': [
+                    `祝你新的一岁像一次精彩的旅行，处处有惊喜，步步皆风景！`,
+                    `愿你的生活是一本精彩的旅行日记，每一页都写满快乐和冒险！`,
+                    `祝你生日快乐，愿你的脚步永远追寻着远方的地平线！`
+                ],
+                '美食': [
+                    `祝你新的一岁像一道美味大餐，每一刻都甜蜜可口！`,
+                    `愿你的生活充满美食的香气，快乐像甜品一样甜蜜！`,
+                    `祝你生日快乐，愿你的餐桌永远丰盛，笑容永远灿烂！`
+                ],
+                '运动': [
+                    `祝你新的一岁像一场精彩的比赛，充满活力和胜利的喜悦！`,
+                    `愿你的生活像运动一样充满激情，健康和快乐常伴左右！`,
+                    `祝你生日快乐，愿你的每一天都充满能量，像冠军一样闪耀！`
+                ],
+                '阅读': [
+                    `祝你新的一岁像一本精彩的书，每一页都充满惊喜和智慧！`,
+                    `愿你的生活像图书馆一样丰富，知识和快乐源源不断！`,
+                    `祝你生日快乐，愿你的思想永远年轻，心灵永远充实！`
+                ],
+                '游戏': [
+                    `祝你新的一岁像通关游戏一样，每个挑战都带来成就和快乐！`,
+                    `愿你的生活充满游戏的乐趣，快乐像高分一样不断刷新！`,
+                    `祝你生日快乐，愿你的每一天都是新的关卡，充满惊喜和奖励！`
+                ],
+                '电影': [
+                    `祝你新的一岁像一部精彩电影，每个场景都令人难忘！`,
+                    `愿你的生活充满电影的魔力，快乐像爆米花一样香甜！`,
+                    `祝你生日快乐，愿你的人生剧情永远精彩，结局永远幸福！`
+                ],
+                '艺术': [
+                    `祝你新的一岁像一幅杰作，每个笔触都充满创意和美丽！`,
+                    `愿你的生活充满艺术的灵感，快乐像色彩一样绚丽！`,
+                    `祝你生日快乐，愿你的创造力永远蓬勃，作品永远令人赞叹！`
+                ]
+            };
+            
+            // 如果没有匹配的兴趣，使用通用消息
+            let interestMessagesArray = interestMessages[interest] || [
+                `祝你新的一岁充满${interest}的乐趣，快乐每一天！`,
+                `愿你的生活因为${interest}而更加精彩，生日快乐！`,
+                `祝你生日快乐，愿${interest}带给你无尽的快乐和满足！`
+            ];
+            
+            const randomInterestMessage = interestMessagesArray[Math.floor(Math.random() * interestMessagesArray.length)];
+            
+            // 年龄相关消息
+            let ageMessage = '';
+            if (age < 18) {
+                ageMessage = '愿你的青春像花儿一样绽放，快乐成长！';
+            } else if (age < 30) {
+                ageMessage = '愿你的年轻岁月充满激情和梦想，前程似锦！';
+            } else if (age < 50) {
+                ageMessage = '愿你的成熟岁月充满智慧和成就，生活美满！';
+            } else {
+                ageMessage = '愿你的智慧岁月充满宁静和幸福，安康长寿！';
+            }
+            
+            // 组合所有消息
+            return `亲爱的${name}：\n\n` +
+                   `在这特别的日子里，祝你生日快乐！🎉🎂\n\n` +
+                   `${randomInterestMessage}\n\n` +
+                   `${ageMessage}\n\n` +
+                   `愿你的新的一岁：\n` +
+                   `• 心想事成，万事如意\n` +
+                   `• 身体健康，活力充沛\n` +
+                   `• 笑口常开，快乐常伴\n\n` +
+                   `再次祝你生日快乐，愿这美好的一天成为你一年中最精彩的一天！🌟`;
+        }
+    </script>
+</body>
+</html>
+
+
